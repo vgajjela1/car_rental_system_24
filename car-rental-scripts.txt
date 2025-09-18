@@ -1,0 +1,67 @@
+CREATE DATABASE car_rental;
+
+
+-- Users Table
+CREATE TABLE Users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('user', 'manager') NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Customers Table
+CREATE TABLE Customers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    name VARCHAR(100),
+    phone VARCHAR(15),
+    address TEXT,
+    FOREIGN KEY (user_id) REFERENCES Users(id)
+);
+
+-- Cars Table
+CREATE TABLE Cars (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    model VARCHAR(50) NOT NULL,
+    brand VARCHAR(50) NOT NULL,
+    availability BOOLEAN DEFAULT TRUE,
+    price_per_day DECIMAL(10, 2) NOT NULL
+);
+
+-- Rentals Table
+CREATE TABLE Rentals (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    car_id INT NOT NULL,
+    customer_id INT NOT NULL,
+    rental_date DATE NOT NULL,
+    return_date DATE,
+    status ENUM('pending', 'ongoing', 'completed') DEFAULT 'pending',
+    FOREIGN KEY (car_id) REFERENCES Cars(id),
+    FOREIGN KEY (customer_id) REFERENCES Customers(id)
+);
+
+
+INSERT INTO Users (username, password, role, email) VALUES 
+('rakesh', 'password123', 'user', 'rakesh@example.com'),
+('rajesh', 'password456', 'manager', 'rajesh@example.com'),
+('ramu', 'password789', 'user', 'ramu@example.com'),
+('sandeep', 'password321', 'user', 'sandeep@example.com'),
+('rohit', 'password654', 'manager', 'rohit@example.com');
+
+
+INSERT INTO Customers (user_id, name, phone, address) VALUES 
+(1, 'Rakesh Sharma', '9876543210', '123 Elm Street, Springfield'),
+(3, 'Ramu Das', '8765432109', '45 Maple Road, Riverside'),
+(4, 'Sandeep Kumar', '7654321098', '67 Oak Avenue, Greenfield'),
+(5, 'Rohit Verma', '6543210987', '89 Pine Lane, Brookside'),
+(2, 'Rajesh Malhotra', '5432109876', '101 Birch Boulevard, Sunset City');
+
+
+INSERT INTO Cars (model, brand, availability, price_per_day) VALUES 
+('Civic', 'Honda', TRUE, 50.00),
+('Model 3', 'Tesla', TRUE, 70.00),
+('Corolla', 'Toyota', TRUE, 40.00),
+('Accord', 'Honda', TRUE, 60.00),
+('Mustang', 'Ford', TRUE, 80.00);
